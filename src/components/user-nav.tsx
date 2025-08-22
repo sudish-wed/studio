@@ -1,8 +1,10 @@
+
 'use client';
 
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
 import { Moon, Sun, User, LogOut } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -16,14 +18,19 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Label } from './ui/label';
-import React from 'react';
 
 export function UserNav() {
   const { theme, setTheme } = useTheme();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <div className="flex items-center gap-4">
-       <div className="items-center gap-2 hidden md:flex">
+      {isClient && (
+        <div className="items-center gap-2 hidden md:flex">
           <Sun className="h-4 w-4" />
           <Switch
             id="theme-mode"
@@ -33,6 +40,7 @@ export function UserNav() {
           />
           <Moon className="h-4 w-4" />
         </div>
+      )}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -58,23 +66,25 @@ export function UserNav() {
               <span>Profile</span>
             </Link>
           </DropdownMenuItem>
-          <div className="md:hidden">
-            <DropdownMenuSeparator />
-             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                <div className="flex items-center justify-between w-full">
-                   <Label htmlFor="theme-mode-mobile">Theme</Label>
-                   <div className="flex items-center gap-2">
-                     <Sun className="h-4 w-4" />
-                     <Switch
-                        id="theme-mode-mobile"
-                        checked={theme === 'dark'}
-                        onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
-                     />
-                     <Moon className="h-4 w-4" />
-                   </div>
-                </div>
-             </DropdownMenuItem>
-          </div>
+          {isClient && (
+            <div className="md:hidden">
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                  <div className="flex items-center justify-between w-full">
+                    <Label htmlFor="theme-mode-mobile">Theme</Label>
+                    <div className="flex items-center gap-2">
+                      <Sun className="h-4 w-4" />
+                      <Switch
+                          id="theme-mode-mobile"
+                          checked={theme === 'dark'}
+                          onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+                      />
+                      <Moon className="h-4 w-4" />
+                    </div>
+                  </div>
+              </DropdownMenuItem>
+            </div>
+          )}
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
              <Link href="/auth">
